@@ -1,0 +1,12 @@
+package pl.bkubiak.bkrynek.compat;
+import org.lwjgl.opengl.*;
+final class GlState implements AutoCloseable {
+ private final int program=GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM),draw=GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING),read=GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING),active=GL11.glGetInteger(GL13.GL_ACTIVE_TEXTURE);
+ private final int[] viewport=new int[4],scissor=new int[4],textures=new int[8],colorMask=new int[4];
+ private final float[] clear=new float[4];
+ private final boolean blend=GL11.glIsEnabled(GL11.GL_BLEND),depth=GL11.glIsEnabled(GL11.GL_DEPTH_TEST),cull=GL11.glIsEnabled(GL11.GL_CULL_FACE),clip=GL11.glIsEnabled(GL11.GL_SCISSOR_TEST);
+ private final int src=GL11.glGetInteger(GL14.GL_BLEND_SRC_RGB),dst=GL11.glGetInteger(GL14.GL_BLEND_DST_RGB),srcA=GL11.glGetInteger(GL14.GL_BLEND_SRC_ALPHA),dstA=GL11.glGetInteger(GL14.GL_BLEND_DST_ALPHA);
+ GlState(){GL11.glGetIntegerv(GL11.GL_COLOR_WRITEMASK,colorMask);GL11.glGetIntegerv(GL11.GL_VIEWPORT,viewport);GL11.glGetIntegerv(GL11.GL_SCISSOR_BOX,scissor);GL11.glGetFloatv(GL11.GL_COLOR_CLEAR_VALUE,clear);for(int i=0;i<textures.length;i++){GL13.glActiveTexture(GL13.GL_TEXTURE0+i);textures[i]=GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);}GL13.glActiveTexture(active);}
+ private static void enabled(int cap,boolean enabled){if(enabled)GL11.glEnable(cap);else GL11.glDisable(cap);}
+ public void close(){GL11.glColorMask(colorMask[0]!=0,colorMask[1]!=0,colorMask[2]!=0,colorMask[3]!=0);int restore=program!=0&&GL20.glIsProgram(program)?program:0;com.mojang.blaze3d.opengl.GlStateManager._glUseProgram(restore);GL20.glUseProgram(restore);GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER,draw);GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER,read);GL11.glViewport(viewport[0],viewport[1],viewport[2],viewport[3]);GL11.glScissor(scissor[0],scissor[1],scissor[2],scissor[3]);GL11.glClearColor(clear[0],clear[1],clear[2],clear[3]);GL14.glBlendFuncSeparate(src,dst,srcA,dstA);enabled(GL11.GL_BLEND,blend);enabled(GL11.GL_DEPTH_TEST,depth);enabled(GL11.GL_CULL_FACE,cull);enabled(GL11.GL_SCISSOR_TEST,clip);for(int i=0;i<textures.length;i++){com.mojang.blaze3d.opengl.GlStateManager._activeTexture(GL13.GL_TEXTURE0+i);GL13.glActiveTexture(GL13.GL_TEXTURE0+i);com.mojang.blaze3d.opengl.GlStateManager._bindTexture(textures[i]);GL11.glBindTexture(GL11.GL_TEXTURE_2D,textures[i]);}com.mojang.blaze3d.opengl.GlStateManager._activeTexture(active);GL13.glActiveTexture(active);}
+}

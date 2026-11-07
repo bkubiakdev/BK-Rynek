@@ -1,0 +1,15 @@
+.gradle/
+build/
+run/
+dist/
+/work/
+*.log
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+*.bak
+*.class
+**/config/BK-Mods/
+**/cloud-ownership-private.json

@@ -1,0 +1,1 @@
+package pl.bkubiak.bkrynek.client.keybinding; final class MarketKeyCategory {static final net.minecraft.client.option.KeyBinding.Category VALUE=net.minecraft.client.option.KeyBinding.Category.create(net.minecraft.util.Identifier.of("bkrynek","controls"));}

@@ -1,0 +1,29 @@
+plugins { id 'fabric-loom' version '1.11.8' }
+version='3.0.2'; group='pl.bkubiak'
+base { archivesName='BK-Rynek-3.0.2-1.21.10' }
+repositories { mavenCentral() }
+dependencies {
+ minecraft 'com.mojang:minecraft:1.21.10'
+ mappings 'net.fabricmc:yarn:1.21.10+build.3:v2'
+ modImplementation 'net.fabricmc:fabric-loader:0.18.3'
+ modImplementation 'net.fabricmc.fabric-api:fabric-api:0.138.4+1.21.10'
+ testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+ testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+java { toolchain {languageVersion=JavaLanguageVersion.of(21)}; withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.release=21 }
+processResources {inputs.property 'version',project.version; filesMatching('fabric.mod.json'){expand version:project.version}}
+test {useJUnitPlatform()}
+loom { runs { guiSmoke { client(); runDir=project.findProperty('guiRunDir') ?: 'build/gui-smoke'; vmArg '-Dbkrynek.guiSmoke=true'; programArgs '--width','1280','--height','800' } } }
+
+jar { exclude "pl/bkubiak/bkrynek/dev/**", "**/MarketGuiSmoke*", "**/MarketEngineChecks*" }
+sourcesJar { exclude "pl/bkubiak/bkrynek/dev/**", "**/MarketGuiSmoke*", "**/MarketEngineChecks*" }
+
+
+
+sourceSets.main.java.exclude('**/BlurEffect.java', '**/PixelReader.java', '**/CloudShapes.java', '**/CloudIcons.java')
+jar { exclude '**/PortGuiSmoke*' }; sourcesJar { exclude '**/PortGuiSmoke*' }
+
+sourceSets.main.java.srcDir('../render-compat/src/main/java')
+
+loom { runs { parity { client(); runDir=project.findProperty('parityRunDir') ?: 'build/parity-final'; vmArg '-Dbkrynek.parity=true'; programArgs '--width','1280','--height','800' } } }

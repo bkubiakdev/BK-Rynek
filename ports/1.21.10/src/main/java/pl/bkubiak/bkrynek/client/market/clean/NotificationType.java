@@ -1,0 +1,1 @@
+package pl.bkubiak.bkrynek.client.market.clean; public enum NotificationType { SUCCESS, ERROR, INFO, WARNING }

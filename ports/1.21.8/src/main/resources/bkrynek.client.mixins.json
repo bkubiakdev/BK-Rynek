@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "pl.bkubiak.bkrynek.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "GuiFrameMixin",
+    "HandledScreenMixin",
+    "HandledScreenAccessor",
+    "ScreenHandlerAccessor",
+    "InGameHudMixin",
+    "KeyboardInputMixin",
+    "PlayerInventoryAccessor",
+    "MinestarMessageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
